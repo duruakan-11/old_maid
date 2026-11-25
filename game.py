@@ -1,5 +1,6 @@
-# Creating a tuple with the card type and number and removing one queen
+# Simulating the card game Old Maid
 
+# Creating a tuple with the card type and number and removing one queen
 import random
 
 numbers = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
@@ -15,7 +16,7 @@ def createDeck():
 	deck.remove(("Q", "Clubs"))
 
 	return deck
-
+# Shuffling the deck then dealing it between two players
 def dealCards(deck):
 	random.shuffle(deck)
 
@@ -23,12 +24,3 @@ def dealCards(deck):
 	player2 = deck[1::2]
 	
 	return player1, player2
-
-if __name__ == "__main__":
-    deck = createDeck()
-    player1, player2 = dealCards(deck)
-
-    print("Player 1 cards:", len(player1))
-    print("Player 2 cards:", len(player2))
-    print("Unique cards dealt:", len(set(player1 + player2)))
-    print("All cards accounted for:", set(player1 + player2) == set(deck))
