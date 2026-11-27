@@ -1,5 +1,6 @@
 # Simulating the card game Old Maid
 
+import subprocess
 import random
 
 numbers = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
@@ -76,13 +77,25 @@ def loopForPairs(playerCards):
 		else:
 			print("Please enter 'y' or 'n'.")
 
+def clearScreen():
+	subprocess.run(["clear"], check=True)
+
+def passToPlayer(playerNumber):
+    clearScreen()
+    input(f"Pass the terminal to Player {playerNumber}. Press Enter when ready.")
+    clearScreen()
+
 def main():
 	deck = createDeck()
 	player1Cards, player2Cards = dealCards(deck)
-	
-	# showHands(player1Cards)
+
+	passToPlayer(1)
 	loopForPairs(player1Cards)
-	# showHands(player2Cards)
+
+	passToPlayer(2)
+	loopForPairs(player2Cards)
+
+	clearScreen()
 
 if __name__ == "__main__":
 	main()
