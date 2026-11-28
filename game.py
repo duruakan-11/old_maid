@@ -3,11 +3,21 @@
 import subprocess
 import random
 
-numbers = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
-suits = ["Hearts", "Diamonds", "Clubs", "Spades"]
+def createTestCards():
+	numbers = ["A", "2", "3", "Q"]
+	suits = ["Hearts", "Clubs"]
+	return (numbers, suits)
+
+def createCards():
+	numbers = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
+	suits = ["Hearts", "Diamonds", "Clubs", "Spades"]
+	return (numbers, suits)
+
 
 # Creating a tuple with the card type and number and removing one queen
 def createDeck():
+	numbers, suits = createCards()
+
 	deck = []
 	
 	for number in numbers:
@@ -28,8 +38,8 @@ def dealCards(deck):
 	return player1Cards, player2Cards
 
 # Print the player's hand/cards
-def showHands(playerCards):
-	print("Player's hand:")
+def showHands(playerCards, playerNumber):
+	print(f"Player {playerNumber}'s hand:")
 
 	for number, card in enumerate(playerCards, start=1):
 		rank, suit = card
@@ -64,9 +74,9 @@ def removePair(playerCards):
     playerCards.pop(min(firstIndex, secondIndex))
     print("Pair removed!")
 
-def loopForPairs(playerCards):
+def loopForPairs(playerCards, playerNumber):
 	while True:
-		showHands(playerCards)
+		showHands(playerCards, playerNumber)
 		choice = input("Do you want to remove a pair? (y/n): ").lower()
 		
 		if choice == 'n':
@@ -85,17 +95,57 @@ def passToPlayer(playerNumber):
     input(f"Pass the terminal to Player {playerNumber}. Press Enter when ready.")
     clearScreen()
 
+def drawCard(playerCards, opponentCards):
+    print("Opponent's cards:")
+    for number in range(1, len(opponentCards) + 1):
+        print(f"{number:2}. [Face down]")
+
+    while True:
+        try:
+            choice = int(input("Pick a card number: "))
+        except ValueError:
+            print("Enter a whole number.")
+            continue
+
+        if 1 <= choice <= len(opponentCards):
+            card = opponentCards.pop(choice - 1)
+            playerCards.append(card)
+            rank, suit = card
+            print(f"You drew {rank} of {suit}.")
+            return
+
+        print("Choose one of the numbers shown.")
+
 def main():
 	deck = createDeck()
 	player1Cards, player2Cards = dealCards(deck)
 
 	passToPlayer(1)
-	loopForPairs(player1Cards)
+	loopForPairs(player1Cards, 1)
 
 	passToPlayer(2)
-	loopForPairs(player2Cards)
+	loopForPairs(player2Cards, 2)
 
-	clearScreen()
+	hands = [player1Cards, player2Cards]
+	currentPlayer = 1
+
+	while len(hands[0]) + len(hands[1]) > 1:
+		opponent = 1 - currentPlayer
+		playerNumber = currentPlayer + 1
+		passToPlayer(playerNumber)
+
+		if hands[opponent]:
+			showHands(hands[currentPlayer], playerNumber)
+			drawCard(hands[currentPlayer], hands[opponent])
+		else:
+			print("Your opponent has no cards to draw.")
+
+		loopForPairs(hands[currentPlayer], playerNumber)
+		currentPlayer = opponent
+
+	loser = 1 if hands[0] else 2
+	print(f"Player {loser} has the last queen and loses!")
+
 
 if __name__ == "__main__":
 	main()
