@@ -7,7 +7,7 @@ import random
 from cards import createCards as cardSet
 
 
-# Creating a tuple with the card type and number and removing one queen
+# Build the deck from the selected ranks and suits, then remove the queen of clubs.
 def createDeck():
     numbers, suits = cardSet()
 
@@ -22,7 +22,7 @@ def createDeck():
     return deck
 
 
-# Shuffling the deck then dealing it between two players
+# Shuffle the deck and deal alternating cards to the two players.
 def dealCards(deck):
 	random.shuffle(deck)
 
@@ -31,7 +31,7 @@ def dealCards(deck):
 	
 	return player1Cards, player2Cards
 
-# Print the player's hand/cards
+# Display the active player's cards with numbered slots.
 def showHands(playerCards, playerNumber):
 	print(f"Player {playerNumber}'s hand:")
 
@@ -39,7 +39,7 @@ def showHands(playerCards, playerNumber):
 		rank, suit = card
 		print(f"{number:2}. {rank} of {suit}")
 
-# Remove a pair of cards from the player's hand
+# Read two card numbers, validate the selection, and remove a matching pair.
 def removePair(playerCards):
     try:
         first = int(input("Choose the first card number: "))
@@ -68,6 +68,7 @@ def removePair(playerCards):
     playerCards.pop(min(firstIndex, secondIndex))
     print("Pair removed!")
 
+# Let the player keep choosing pairs until they decline.
 def loopForPairs(playerCards, playerNumber):
 	while True:
 		showHands(playerCards, playerNumber)
@@ -81,14 +82,17 @@ def loopForPairs(playerCards, playerNumber):
 		else:
 			print("Please enter 'y' or 'n'.")
 
+# Clear the terminal so the previous hand is no longer visible on screen.
 def clearScreen():
 	subprocess.run(["clear"], check=True)
 
+# Hide the previous hand and wait for the next player to press Enter.
 def passToPlayer(playerNumber):
     clearScreen()
     input(f"Pass the terminal to Player {playerNumber}. Press Enter when ready.")
     clearScreen()
 
+# Let the active player choose a face-down card from the opponent's hand.
 def drawCard(playerCards, opponentCards):
     print("Opponent's cards:")
     for number in range(1, len(opponentCards) + 1):
@@ -110,6 +114,7 @@ def drawCard(playerCards, opponentCards):
 
         print("Choose one of the numbers shown.")
 
+# Deal the cards, run both players' turns, and announce who holds the last queen.
 def main():
 	deck = createDeck()
 	player1Cards, player2Cards = dealCards(deck)
