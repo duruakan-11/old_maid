@@ -3,30 +3,24 @@
 import subprocess
 import random
 
-def createTestCards():
-	numbers = ["A", "2", "3", "Q"]
-	suits = ["Hearts", "Clubs"]
-	return (numbers, suits)
-
-def createCards():
-	numbers = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
-	suits = ["Hearts", "Diamonds", "Clubs", "Spades"]
-	return (numbers, suits)
+# Use createTestCards in this import for a smaller test deck.
+from cards import createCards as cardSet
 
 
 # Creating a tuple with the card type and number and removing one queen
 def createDeck():
-	numbers, suits = createCards()
+    numbers, suits = cardSet()
 
-	deck = []
-	
-	for number in numbers:
-		for suit in suits:
-			deck.append((number, suit))
-	
-	deck.remove(("Q", "Clubs"))
+    deck = []
 
-	return deck
+    for number in numbers:
+        for suit in suits:
+            deck.append((number, suit))
+
+    deck.remove(("Q", "Clubs"))
+
+    return deck
+
 
 # Shuffling the deck then dealing it between two players
 def dealCards(deck):
