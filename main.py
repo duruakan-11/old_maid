@@ -33,11 +33,8 @@ def dealCards(deck):
 
 # Display the active player's cards with numbered slots.
 def showHands(playerCards, playerNumber):
-	print(f"Player {playerNumber}'s hand:")
-
-	for number, card in enumerate(playerCards, start=1):
-		rank, suit = card
-		print(f"{number:2}. {rank} of {suit}")
+    print(f"Player {playerNumber}'s hand:")
+    displayCards(playerCards)
 
 # Read two card numbers, validate the selection, and remove a matching pair.
 def removePair(playerCards):
@@ -95,8 +92,7 @@ def passToPlayer(playerNumber):
 # Let the active player choose a face-down card from the opponent's hand.
 def drawCard(playerCards, opponentCards):
     print("Opponent's cards:")
-    for number in range(1, len(opponentCards) + 1):
-        print(f"{number:2}. [Face down]")
+    displayCards(opponentCards, faceDown=True)
 
     while True:
         try:
@@ -113,6 +109,48 @@ def drawCard(playerCards, opponentCards):
             return
 
         print("Choose one of the numbers shown.")
+
+# Display the five cards in a row with suit symbols and numbered slots.
+def displayCards(playerCards, faceDown=False, cardsPerRow=10):
+    suitSymbols = {
+        "Hearts": "♥",
+        "Diamonds": "♦",
+        "Clubs": "♣",
+        "Spades": "♠",
+    }
+
+    if not playerCards:
+        print("No cards.")
+        return
+
+    for start in range(0, len(playerCards), cardsPerRow):
+        row = playerCards[start:start + cardsPerRow]
+        cardPictures = []
+
+        for number, (rank, suit) in enumerate(row, start=start + 1):
+            if faceDown:
+                inside = ["│ ░░░░░ │"] * 5
+            else:
+                symbol = suitSymbols[suit]
+                inside = [
+                    f"│ {rank:<5} │",
+                    "│       │",
+                    f"│ {symbol:^5} │",
+                    "│       │",
+                    f"│ {rank:>5} │",
+                ]
+
+            cardPictures.append([
+                "┌───────┐",
+                *inside,
+                "└───────┘",
+                f"{number:^9}",
+            ])
+
+        # Print the same line of every card before moving to the next line.
+        for line in zip(*cardPictures):
+            print("   ".join(line))
+        print()
 
 # Deal the cards, run both players' turns, and announce who holds the last queen.
 def main():
