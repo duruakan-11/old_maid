@@ -10,8 +10,6 @@ I wanted to be able to play Old Maid online. The game needs to hide each player'
 
 `cards.py` provides the card ranks and suits. `main.py` builds and deals the deck, then clears the terminal between players. Each player discards starting pairs by selecting card numbers. Players then alternate drawing from numbered face-down cards and discarding pairs until only the unpaired queen remains.
 
-![System diagram showing deck setup, private handoffs, the turn loop, and the final queen](system-diagram.svg)
-
 ## Tech Stack
 
 - **Language:** Python 3
