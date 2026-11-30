@@ -69,12 +69,13 @@ Pair removed!
 - [x] Alternate turns and let players draw from numbered face-down cards.
 - [x] End the game when one queen remains and announce who loses.
 - [x] Add terminal card faces with suit symbols and shaded card backs.
-- [x] Document the setup steps and how to play.
+- [ ] Add support for more players.
+- [ ] Let players rearrange their cards.
+- [ ] Add server hosted games that others can join.
 
 ## Demo
 
-<!-- Replace the placeholder below with a Markdown link to the video walkthrough. -->
-Video walkthrough link pending.
+https://youtu.be/KWMP1jWGO-g
 
 ## Project files
 
